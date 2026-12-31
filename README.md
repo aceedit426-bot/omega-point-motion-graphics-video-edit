@@ -25,3 +25,18 @@ The source clip is not in this repository. The timings and frame ranges only fit
 The two `asr` scripts are optional. They also need `sherpa-onnx`, a 16 kHz mono `a.wav`, and its Whisper and Parakeet models under `models/`.
 
 The Archivo font is under the SIL Open Font License (`web/OFL.txt`).
+
+---
+
+# SICE 26 health screening edit
+
+**Finished video:** `sice-health-screening-edit.mp4` (1080p, 2:12). Source and build script: `sice/`.
+
+- 25 shader transition styles over 57 cuts (`sice/web/trans.js`)
+- 27 animated ink-style illustrations (`sice/web/kit.js`)
+- 7 3D objects: SICE logo, GHAMSU and Methodist medallions, BP monitor, glucometer, red blood cells, capsules (`sice/web/gl3.js`)
+- Word-by-word captions, titles behind people, charts, name badge, station tracker and more (`sice/web/main.js`)
+- Caption text and timing: `sice/timeline.py`, then rerun the last steps of `sice/build.sh`
+- Synthesised sound design (`sice/sfx.py`)
+
+The Anton font is under the SIL Open Font License (`sice/web/OFL-Anton.txt`).

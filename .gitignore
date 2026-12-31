@@ -14,3 +14,5 @@ __pycache__/
 *.wav
 web/bundle.js
 web/bg*.png
+/sice/work/
+sice/web/bundle.js
