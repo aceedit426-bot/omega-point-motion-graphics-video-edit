@@ -1,0 +1,67 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, Menlo, monospace;
+  --color-ground: #0f1115;
+  --color-panel: #171a21;
+  --color-raise: #20242d;
+  --color-well: #0b0d10;
+  --color-line: #2b303b;
+  --color-ink: #eef1f6;
+  --color-soft: #a4acbb;
+  --color-blue: #4a86ff;
+  --color-cyan: #2fd4ea;
+  --color-violet: #a378ff;
+  --color-good: #5fdca4;
+  --color-bad: #ff8f8a;
+}
+
+/* Each lesson sets its own accent. Everything inside reads --accent. */
+[data-accent='blue'] { --accent: var(--color-blue); }
+[data-accent='cyan'] { --accent: var(--color-cyan); }
+[data-accent='violet'] { --accent: var(--color-violet); }
+
+@layer base {
+  :root { color-scheme: dark; --accent: var(--color-blue); }
+  html { scroll-padding-top: 80px; }
+  body {
+    background: radial-gradient(1100px 620px at 78% -180px, #1c2440 0%, transparent 70%) no-repeat, var(--color-ground);
+    color: var(--color-ink); font: 400 16px/1.6 var(--font-sans); overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1, h2, h3 { font-weight: 600; letter-spacing: -0.022em; line-height: 1.12; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+  svg :focus-visible, svg:focus-visible { outline-offset: 2px; }
+  svg text { font-family: var(--font-sans); font-weight: 500; user-select: none; }
+  .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-[15px] font-medium transition-colors duration-150 disabled:opacity-40;
+}
+
+@layer components {
+  .btn-main { @apply btn text-well; background: var(--accent); }
+  .btn-main:not(:disabled):hover { background: color-mix(in oklab, var(--accent), white 18%); }
+  .btn-line { @apply btn border border-line bg-panel text-ink; }
+  .btn-line:not(:disabled):hover { @apply bg-raise; }
+  .btn-icon { @apply grid size-11 shrink-0 place-items-center rounded-lg text-soft transition-colors duration-150 disabled:opacity-35; }
+  .btn-icon:not(:disabled):hover { @apply bg-raise text-ink; }
+  .panel { @apply rounded-2xl border border-line bg-panel; }
+}
+
+/* Range inputs: a filled track, drawn from --fill (0 to 100%). */
+input[type='range'] { appearance: none; width: 100%; height: 32px; background: none; cursor: pointer; }
+input[type='range']::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--accent) var(--fill), var(--color-line) var(--fill)); }
+input[type='range']::-moz-range-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--accent) var(--fill), var(--color-line) var(--fill)); }
+input[type='range']::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; margin-top: -7px; border-radius: 50%; background: var(--color-ink); box-shadow: 0 1px 4px #0008; transition: transform 0.15s; }
+input[type='range']::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: var(--color-ink); }
+input[type='range']:active::-webkit-slider-thumb { transform: scale(1.2); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

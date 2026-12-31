@@ -25,3 +25,7 @@ The source clip is not in this repository. The timings and frame ranges only fit
 The two `asr` scripts are optional. They also need `sherpa-onnx`, a 16 kHz mono `a.wav`, and its Whisper and Parakeet models under `models/`.
 
 The Archivo font is under the SIL Open Font License (`web/OFL.txt`).
+
+## Motion lab
+
+[`motion-lab/`](motion-lab/) is a separate project: an interactive course on keyframes, masks, and easing graphs.
