@@ -1,0 +1,30 @@
+[
+ {"id":"intro","from":0.7,"to":9.6,"lines":[
+  "Three tools make an InShot|in-shot edit feel professional.",
+  "^i1:Keyframes. ^i2:Masks. And ^i3:graphs.",
+  "Let's learn all three, in ^i4:two minutes."]},
+ {"id":"key","from":10.9,"to":44.6,"lines":[
+  "A keyframe ^k1:remembers how your clip looks, at one exact moment.",
+  "Select your ^k2:clip, ^k3:move the playhead to the start, and tap the ^k4:triangle with the plus. That's your ^k5:starting keyframe.",
+  "Now ^k6:slide to the end. ^k7:Pinch to zoom in, ^k8:drag to reposition, and ^k9:twist to rotate a little.",
+  "InShot|in-shot adds the ^k10:second keyframe for you.",
+  "Press ^k11:play. InShot|in-shot fills in every frame between them, so a still picture becomes a ^k12:camera move.",
+  "Want it faster? ^k13:Move the keyframes closer together."]},
+ {"id":"mask","from":45.9,"to":79.6,"lines":[
+  "A mask is a ^m1:window. ^m2:Inside the shape, you see the layer. ^m3:Outside, it disappears.",
+  "Let's build a reveal. Add a second picture with ^m4:PIP|P-I-P. Keep it selected, then find ^m5:Mask in the toolbar.",
+  "Choose a ^m6:circle. ^m7:Drag to position it, and ^m8:resize it to fit.",
+  "^m9:Reverse mask flips it, and hides the shape instead.",
+  "Now add ^m10:keyframes. Make the layer ^m11:small at the start, and ^m12:huge at the end.",
+  "Press ^m13:play, and the new scene opens right through the circle."]},
+ {"id":"ease","from":80.9,"to":109.7,"lines":[
+  "Easing is how ^g1:speed changes between two keyframes.",
+  "In the ^g2:Ease panel, the straight line is ^g3:linear. One constant speed, so it feels robotic.",
+  "^g4:This curve starts slow, then speeds up. That's ^g5:ease in.",
+  "^g6:This one starts fast, and settles gently. ^g7:Ease out.",
+  "The ^g8:S shape does both. And ^g9:wavy curves overshoot, for a playful bounce.",
+  "They're presets, so just ^g10:tap one, hit the ^g11:check mark, and feel the ^g12:difference."]},
+ {"id":"outro","from":110.4,"to":117.6,"lines":[
+  "^o1:Keyframes move it. ^o2:Masks reveal it. ^o3:Easing brings it to life.",
+  "^o4:Now go create something amazing."]}
+]
