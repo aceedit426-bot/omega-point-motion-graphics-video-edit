@@ -62,7 +62,7 @@ export function Home() {
         </ul>
       </section>
       <footer className="mt-16 border-t border-line pt-6 text-[15px] text-soft">
-        <p className="max-w-[70ch]">The explanations and demos are original, checked against these references. Narration is a synthetic voice, made with the open Kokoro model.</p>
+        <p className="max-w-[70ch]">The explanations and demos are original. These references are good places to read further. Narration is a synthetic voice, made with the open Kokoro model.</p>
         <ul className="mt-3 flex flex-wrap gap-x-6">{sources.map(([n, u]) => <li key={u}><a href={u} target="_blank" rel="noreferrer" className="inline-block min-h-11 content-center underline decoration-line underline-offset-4 hover:text-ink">{n}</a></li>)}</ul>
       </footer>
     </>
