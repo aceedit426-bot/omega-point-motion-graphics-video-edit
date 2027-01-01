@@ -30,7 +30,7 @@ Level and pitch are measured on the restored voice.
 
 Per-word start and end times: `words_final.json`.
 
-## Words decided by ear-level evidence, please confirm
+## Two uncertain words, chosen from acoustic measurements: please confirm
 
 - **"2026 cut us"** (17.10 s). Recognisers disagreed on the raw audio (taught / caught / cut). The word opens with a /k/ burst, and on the restored audio two of three models read "cut".
 - **"It still buries us"** (20.84 s). Alternatives offered were "buried", "built" and "builds". "Buries" scored highest among about 11,000 candidate words.
