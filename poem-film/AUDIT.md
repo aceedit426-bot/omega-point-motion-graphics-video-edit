@@ -1,6 +1,6 @@
 # Recording audit
 
-Times are seconds in the source and in the film (they are identical: the voice is never retimed).
+Times are seconds in the source and in the film (they are identical: the voice is never retimed; only the picture after the last word eases to a hold).
 Level and pitch are measured on the restored voice.
 
 | Line | Start | End | Words/s | Level dB | Median pitch Hz | Pause after |

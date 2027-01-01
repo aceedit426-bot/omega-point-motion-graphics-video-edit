@@ -1,12 +1,14 @@
 """Poem film: every letter is a vector outline whose weight, size, colour and position is a pure function of time
 and of the speaker's voice. usage: film.py out.mp4 | film.py still t1 t2 ... | film.py check"""
+import json,sys,os
+sys.modules.setdefault('film',sys.modules[__name__])
 import json,sys,os,numpy as np,skia,soundfile as sf,functools
 from multiprocessing import Pool
 from scipy.ndimage import gaussian_filter1d
 HERE=os.path.dirname(os.path.abspath(__file__));os.chdir(HERE)
-W,H,FPS,DUR=1080,1920,30,50.6
-BG,INK,ACC=np.array([19,19,19.]),np.array([242,236,225.]),np.array([255,112,67.])   # charcoal, warm white, the orange of the speaker's dress
-MX=96
+W,H,FPS,DUR=1080,1920,30,50.4
+BG,INK,ACC=np.array([19,19,19.]),np.array([242,236,225.]),np.array([255,196,77.])   # near-black, warm white, gold (shared with the illustrations)
+MX=88;CY=.765
 G=json.load(open('glyphs.json'));WORDS=json.load(open('words_final.json'))
 # ---------- voice
 v,sr=sf.read('voice.wav');v=v[:,0];hop=sr//100
@@ -23,29 +25,29 @@ def ramp(t,a,d,e=SOFT):return e((t-a)/d)
 def s_(t,z,e=1,**k):return dict(t=t,f='serif',z=z,e=e,**k)
 def g_(t,z=72,e=.55,**k):return dict(t=t,f='sans',z=z,e=e,**k)
 L=[]
-def line(*toks,frm=None,gap=0,col=None,lift=None,dim=.46):L.append(dict(k=list(toks),frm=frm,gap=gap,col=col,dim=dim))
-B=420                                    # space the column travels between stanzas
-line(s_('Hello',196,.8),frm=0);line(s_('everyone.',196,.8),frm=0,)
-line(s_('We',163,.6),s_('made',163),s_('it.',163,.6),gap=B,frm=2)
-line(g_('Not'),g_('by'),s_('luck,',149),gap=B,frm=3,col=246)
-line(g_('not'),g_('by'),s_('strength,',149),frm=3,col=246,gap=14)
-line(g_('but'),g_('by'),gap=B,frm=5);line(s_('grace',338),frm=5)
-line(s_('that',122,.5),s_('carried',122),s_('us',122,.5),frm=5,gap=10);line(s_('through',122,.8),frm=5)
-line(g_('every'),s_('tear,',174),gap=200,frm=9,col=338);line(g_('every'),s_('prayer,',174),frm=9,col=338,gap=14)
-line(g_('and'),g_('every'),s_('night',174),frm=9,col=338,gap=14)
-line(s_('we',122,.5),s_('thought',122,.8),gap=150,frm=11);line(s_('it',122,.4),s_('was',122,.5),frm=12);line(s_('over.',352),frm=12)
-line(s_('20',362,.8),s_('2',362,.8,glue=1),s_('6',362,.8,glue=1),gap=B,frm=15);line(s_('cut',200),s_('us.',200,.6),frm=15,gap=10)
-line(s_('It',177,.4),s_('broke',177),s_('us',177,.5),gap=B,frm=17);line(s_('a',122,.3),s_('little.',122,.6),frm=17)
-line(s_('It',140,.4),s_('still',140,.7),gap=B,frm=19);line(s_('buries',200),s_('us.',200,.5),frm=19)
-line(s_('But',150,.5),s_('look',150,.9),gap=B,frm=21);line(s_('at',150,.4),s_('us',150,.9),frm=21);line(s_('now.',376),frm=21)
-line(g_('We'),g_('are'),gap=B,frm=24);line(g_('still',e=.8),s_('standing,',151),frm=24);line(g_('still',e=.8),s_('breathing,',151),frm=24,gap=14);line(g_('still',e=.8),s_('believing.',151),frm=24,gap=14)
-line(s_('This',196,.7),s_('year,',196,.9),gap=B,frm=28);line(s_('I',112,.4),s_('don’t',112,.8),s_('just',112,.6),frm=28);line(s_('wish',112,.8),s_('you',112,.5),frm=28);line(s_('money.',262),frm=28)
-line(g_('I'),g_('wish',e=.9),g_('you'),gap=B,frm=32);line(s_('peace',324),frm=32);line(s_('of',150,.4),s_('mind,',150,.9),frm=32,gap=10)
-line(s_('joy',400),gap=300,frm=35);line(s_('in',140,.4),s_('your',140,.5),s_('heart,',140,.9),frm=35,gap=24)
-line(s_('and',140,.4),s_('doors',140,.9),gap=300,frm=37);line(s_('open',330),frm=37);line(s_('without',140,.6),frm=37,gap=10);line(s_('struggle.',200),frm=37)
-line(s_('I’m',140,.5),s_('very',140,.9),gap=B,frm=41);line(s_('grateful.',212),frm=41)
-line(s_('Happy',244),gap=B,frm=43);line(s_('New',190,.9),s_('Year',190,.9),frm=43,gap=10);line(s_('to',122,.4),s_('everyone.',122,.8),frm=43)
-line(s_('20',332,.8),s_('2',332,.8,glue=1),s_('7,',332,.8,glue=1),gap=B,frm=46);line(s_('we',122,.5),s_('are',122,.5),s_('coming',122,.9),frm=46);line(s_('with',122,.6),frm=46);line(s_('faith.',364),frm=46)
+def line(*toks,frm=None,gap=0,col=None,lift=None,dim=.80):L.append(dict(k=list(toks),frm=frm,gap=gap,col=col,dim=dim))
+B=230
+Z=1
+line(s_('Hello',122,.8),s_('everyone.',122,.8),frm=0)
+line(s_('We',162,.6),s_('made',162),s_('it.',162,.6),gap=B,frm=1)
+line(g_('Not'),g_('by'),s_('luck,',196),gap=B,frm=2)
+line(g_('not'),g_('by'),s_('strength,',148),gap=B,frm=3)
+line(g_('but'),g_('by'),s_('grace',226),gap=B,frm=4);line(s_('that',116,.5),s_('carried',116),s_('us',116,.5),frm=4)
+line(g_('through',e=.8),g_('every'),s_('tear,',168),gap=B,frm=6)
+line(g_('every'),s_('prayer,',186),gap=B,frm=7)
+line(g_('and'),g_('every'),s_('night',190),gap=B,frm=8);line(s_('we',112,.5),s_('thought',112,.8),s_('it',112,.4),s_('was',112,.5),frm=9,gap=110);line(s_('over.',262),frm=9)
+line(s_('20',286,.8),s_('2',286,.8,glue=1),s_('6',286,.8,glue=1),gap=B,frm=11);line(s_('cut',186),s_('us.',186,.6),frm=11)
+line(s_('It',170,.4),s_('broke',170),s_('us',170,.5),gap=B,frm=13);line(s_('a',120,.3),s_('little.',120,.6),frm=13)
+line(s_('It',120,.4),s_('still',120,.7),gap=B,frm=15);line(s_('buries',188),s_('us.',188,.5),frm=15)
+line(s_('But',124,.5),s_('look',124,.9),s_('at',124,.4),s_('us',124,.9),gap=B,frm=17);line(s_('now.',290),frm=17)
+line(g_('We'),g_('are'),g_('still',e=.8),s_('standing,',113),gap=B,frm=19);line(g_('still',e=.8),s_('breathing,',150),frm=19);line(g_('still',e=.8),s_('believing.',150),frm=19)
+line(s_('This',184,.7),s_('year,',184,.9),gap=B,frm=22);line(s_('I',108,.4),s_('don’t',108,.8),s_('just',108,.6),gap=90,frm=23);line(s_('wish',108,.8),s_('you',108,.5),frm=23);line(s_('money.',236),frm=23)
+line(g_('I'),g_('wish',e=.9),g_('you'),gap=B,frm=26);line(s_('peace',226),frm=26);line(s_('of',130,.4),s_('mind,',130,.9),frm=26)
+line(s_('joy',270),gap=B,frm=29);line(s_('in',128,.4),s_('your',128,.5),s_('heart,',128,.9),frm=29)
+line(s_('and',120,.4),s_('doors',120,.9),gap=B,frm=31);line(s_('open',270),frm=31);line(s_('without',116,.6),gap=90,frm=33);line(s_('struggle.',196),frm=33)
+line(s_('I’m',120,.5),s_('very',120,.9),gap=B,frm=35);line(s_('grateful.',200),frm=35)
+line(s_('Happy',116),s_('New',116,.9),s_('Year',116,.9),gap=B,frm=37);line(s_('to',124,.4),s_('everyone.',124,.8),frm=37)
+line(s_('20',270,.8),s_('2',270,.8,glue=1),s_('7,',270,.8,glue=1),gap=B,frm=39);line(s_('we',112,.5),s_('are',112,.5),s_('coming',112,.9),frm=39);line(s_('with',112,.6),s_('faith.',230),frm=39)
 # ---------- bind spoken words
 i=0;spoken=[]
 for li,l in enumerate(L):
@@ -84,7 +86,7 @@ y=0
 for li,l in enumerate(L):
     z=max(k['z'] for k in l['k']);f=max(l['k'],key=lambda k:k['z'])['f'];l['cap']=z*(G[f]['cap'] if any(c.isupper() or c in 'bdfhklt0123456789' for k in l['k'] if k['z']==z for c in k['t']) else G[f]['x']);l['z']=z
     if li:
-        p=L[li-1];desc=any(c in 'gjpqy,' for k in p['k'] for c in k['t']);y+=l['gap']+l['cap']+(.25 if desc else .09)*p['z']+.13*z+38+(.075*z if z>1.8*p['z'] else 0)
+        p=L[li-1];desc=any(c in 'gjpqy,' for k in p['k'] for c in k['t']);y+=l['gap']+l['cap']+(.25 if desc else .09)*p['z']+.10*z+26+(.075*z if z>1.8*p['z'] else 0)
     l['y']=y
     l['x']=MX
     if l['col'] is not None:
@@ -102,20 +104,20 @@ def camy(t):return focus(0)+sum(d*CAM((t-a)/u) for a,u,d in cam if t>a)
 for li,l in enumerate(L):                 # when a line dims, and when it leaves
     l['dimat']=L[li+1]['ca'] if li+1<len(L) else 1e9
     out=[m for m in range(li+1,len(L)) if L[m]['frm']>li];l['out']=max(L[out[0]]['ca'],L[out[0]-1]['b']-.06) if out else 1e9
-LIFT={9:(13.95,0),24:(28.45,1),25:(28.45,1),26:(28.45,1),46:(46.2,1),47:(46.2,1),48:(46.2,1)}
+LIFT={19:(28.45,1),20:(28.45,1),21:(28.45,1),39:(46.2,1),40:(46.2,1),41:(46.2,1)}
 OPEN,BREATH,CARRY,CUT,BROKE,BURY,THING=word('open'),word('breathing'),word('carried'),word('cut'),word('broke'),word('buries'),word('faith')
 def layout(t):
     """-> list of letters (font,char,weight,x,y,scale,rgb,alpha,blur,line)"""
-    R=[];cy=camy(t);carry=-46*ramp(t,CARRY['a'],1.1,bez(.4,0,.2,1)) if t<12 else 0
+    R=[];cy=camy(t);carry=-30*ramp(t,CARRY['a'],1.1,bez(.4,0,.2,1)) if t<12 else 0
     for li,l in enumerate(L):
         if t<l['a']-.2 or t>l['out']+.7:continue
         o=ramp(t,l['out'],.42,bez(.3,0,.5,1));al=1-(1-l['dim'])*ramp(t,l['dimat'],.7)
         if li in LIFT and LIFT[li][1]:al+=(1-al)*ramp(t,LIFT[li][0],1.0)
         al*=1-o;
         if al<.004:continue
-        ly=H*.492+l['y']-cy+(carry if 5<=li<=8 else 0);x=l['x']
-        if li==20:ly+=78*ramp(t,BURY['a']+.05,1.25,bez(.3,0,.3,1))
-        if li==19:ly-=10*ramp(t,BURY['a']+.05,1.25,bez(.3,0,.3,1))
+        ly=H*CY+l['y']-cy+(carry if li==4 or li==5 else 0);x=l['x']
+        if li==16:ly+=44*ramp(t,BURY['a']+.05,1.25,bez(.3,0,.3,1))
+        if li==15:ly-=8*ramp(t,BURY['a']+.05,1.25,bez(.3,0,.3,1))
         for ki,k in enumerate(l['k']):
             f,z,n=k['f'],k['z'],k['n'];d=k['b']-k['a'];track=TRACK[f];pk=voice(min(max(t,k['a']),k['b']))
             if k is OPEN:track+=.062*ramp(t,k['a']+.05,.9,bez(.3,0,.15,1))
@@ -145,28 +147,62 @@ def draw(cv,R,t):
         P=path(f,c,int(round(w/2)))
         def go(dx=0,dy=0):
             cv.save();cv.translate(x+dx,y+dy);cv.scale(s,s);cv.drawPath(P,p);cv.restore()
-        if li==15 and t>CUT['a']-.03:       # the year is sliced clean on the word "cut"
-            q=ramp(t,CUT['a']-.03,.60,GLIDE);yy=L[li]['y'];base=H*.492+yy-camy(t);m=base-.67*362*CUTY
+        if li==11 and t>CUT['a']-.03:       # the year is sliced clean on the word "cut"
+            q=ramp(t,CUT['a']-.03,.60,GLIDE);yy=L[li]['y'];base=H*CY+yy-camy(t);m=base-.67*286*CUTY
             for sg in(-1,1):
                 P2=skia.Path();g=3.2*q;a_,b_=m+16,m-16
                 if sg<0:P2.addPoly([skia.Point(-50,-900),skia.Point(W+50,-900),skia.Point(W+50,b_-g),skia.Point(-50,a_-g)],True)
                 else:P2.addPoly([skia.Point(-50,a_+g),skia.Point(W+50,b_+g),skia.Point(W+50,H+900),skia.Point(-50,H+900)],True)
-                cv.save();cv.clipPath(P2,True);go(-sg*15*q,0);cv.restore()
+                cv.save();cv.clipPath(P2,True);go(-sg*11*q,0);cv.restore()
         else:go()
-def one(t):
-    arr=np.zeros((H,W,4),np.uint8);sf_=skia.Surface(arr,colorType=skia.kRGBA_8888_ColorType);cv=sf_.getCanvas();cv.clear(skia.Color4f(*[float(q)/255 for q in BG],1));draw(cv,layout(t),t);sf_.flushAndSubmit();return arr[...,:3]
-def sig(t):return [(round(r[2]),round(r[3],2),round(r[4],2),round(r[5],2),tuple(np.round(r[6])),round(r[7],3)) for r in layout(t)]
-def frame(n):
-    t=n/FPS
-    a,b=t-.25/FPS,t+.25/FPS
-    A,Z=layout(a),layout(b);mv=max([max(abs(p[3]-q[3]),abs(p[4]-q[4])) for p,q in zip(A,Z) if p[7]>.01],default=0);SUB=int(min(24,max(4,np.ceil(mv/1.1))))
-    if sig(a)==sig(b):im=one(t).astype(np.float32)
+def capt(t):
+    """captions as a premultiplied float layer, motion-blurred over a 180 degree shutter"""
+    def one(u):
+        a=np.zeros((H,W,4),np.uint8);q=skia.Surface(a,colorType=skia.kRGBA_8888_ColorType,alphaType=skia.kPremul_AlphaType);c=q.getCanvas();c.clear(0);draw(c,layout(u),u);q.flushAndSubmit();return a
+    a,b=t-.25/FPS,t+.25/FPS;A,Z=layout(a),layout(b)
+    mv=max([max(abs(p[3]-q[3]),abs(p[4]-q[4])) for p,q in zip(A,Z) if p[7]>.01],default=0)
+    n=1 if mv<.25 else int(min(20,max(4,np.ceil(mv/1.2))));o=one(t if n==1 else a+(b-a)*.5/n).astype(np.float32)
+    for i in range(1,n):o+=one(a+(b-a)*(i+.5)/n)
+    return o/n
+# ---------- picture: footage > graded wall > illustration painted on the wall > speaker > captions
+import cv2,illus;cv2.setNumThreads(1)
+PLATE=cv2.imread('plate.png')
+yy=np.arange(H,dtype=np.float32);SCR=(1-.70*np.clip((yy-960)/430,0,1)**1.35*(1-.10*np.clip((yy-1600)/320,0,1)))[:,None,None]
+VX=np.abs(np.linspace(-1,1,W,dtype=np.float32))[None,:,None];VIG=1-.20*VX**2.2*np.clip(1.15-yy[:,None,None]/1500,0,1)
+def srct(t):                               # footage time: real time through the last word, then it eases to a hold
+    return t if t<46.25 else 46.25+.80*(1-np.exp(-(t-46.25)/.80))
+def up(im,inter=cv2.INTER_LANCZOS4):return cv2.resize(im,(1080,1950),interpolation=inter)[:H]
+def load(f):
+    f=min(f,1411);im=cv2.imread(f'src/{f+1:05d}.jpg');a=cv2.imread(f'pha/{f:05d}.png',0).astype(np.float32)/255
+    m=(np.array([[1,0,320],[0,1,160]],np.float64)@np.linalg.inv(illus.Mx(f)) )
+    bg=cv2.warpAffine(PLATE,m,(576,1040),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE) if 0 else cv2.warpPerspective(PLATE,np.vstack([np.array([[1,0,320],[0,1,160]],np.float64)@np.linalg.inv(illus.Mx(f)),[0,0,1]]),(576,1040),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE)
+    im=im.astype(np.float32);A=a[...,None];bl=cv2.GaussianBlur(bg,(0,0),5).astype(np.float32)
+    F=np.where(A>.97,im,np.clip((im-(1-A)*bl)/np.maximum(A,.5),0,255))   # remove wall light from hair edges
+    a=np.clip((a-.10)/.84,0,1);a=a*a*(3-2*a)
+    return im,F,a
+def picture(t):
+    st=srct(t)*FPS
+    if t<46.25:im,F,a=load(int(round(st)))
     else:
-        im=np.zeros((H,W,3),np.float32)
-        for q in range(SUB):im+=one(a+(b-a)*(q+.5)/SUB)
-        im/=SUB
-    g=ramp(t,0,.6)*(1-ramp(t,48.9,1.45,bez(.4,0,.6,1)))
-    return (im*g+.5).astype(np.uint8).tobytes()
+        i=int(st);p=st-i;X,Y=load(i),load(i+1);im,F,a=[u*(1-p)+v*p for u,v in zip(X,Y)]
+    ex,wt,sx,sT=illus.grade(t)
+    w=up(cv2.GaussianBlur(im,(0,0),.9),cv2.INTER_CUBIC)[...,::-1];F=up(F)[...,::-1];a=up(a,cv2.INTER_CUBIC).clip(0,1)[...,None]
+    F=F+.38*(F-cv2.GaussianBlur(F,(0,0),2.2))
+    L=w@np.array([.2126,.7152,.0722],np.float32);L=L[...,None]
+    w=(L*.45+w*.55)*wt.astype(np.float32)*ex*VIG
+    b=np.zeros((H,W,4),np.uint8);q=skia.Surface(b,colorType=skia.kRGBA_8888_ColorType,alphaType=skia.kPremul_AlphaType);c=q.getCanvas();c.clear(0);illus.draw(c,st/FPS if t>=46.25 and 0 else t);q.flushAndSubmit();b=b.astype(np.float32)
+    tex=np.clip(.80+.20*L/170,.72,1.0)     # brick relief shows through the paint
+    w=w*(1-b[...,3:]/255)+b[...,:3]*tex
+    sh=cv2.GaussianBlur(cv2.resize(a[...,0],(270,480),interpolation=cv2.INTER_AREA),(0,0),9);sh=cv2.resize(sh,(W,H))[...,None];w*=1-.30*sh     # soft contact shadow
+    Lf=(F@np.array([.2126,.7152,.0722],np.float32))[...,None];F=(Lf+(F-Lf)*.90)*sT.astype(np.float32)*sx
+    o=(w*(1-a)+F.clip(0,255)*a)*SCR
+    return o
+def frame(n):
+    t=n/FPS;o=picture(t);c=capt(t)
+    sh=cv2.GaussianBlur(cv2.resize(c[...,3],(540,960),interpolation=cv2.INTER_AREA),(0,0),9);o*=1-.58*(cv2.resize(sh,(W,H))[...,None]/255)
+    o=o*(1-c[...,3:]/255)+c[...,:3]
+    g=ramp(t,0,.45)*(1-ramp(t,48.9,1.35,bez(.4,0,.6,1)))
+    return (o*g+.5).clip(0,255).astype(np.uint8).tobytes()
 def spans(ts):
     lo,hi,top,bot=1e9,-1e9,1e9,-1e9;bad=[]
     for t in ts:
@@ -192,7 +228,7 @@ if __name__=='__main__':
         N=round(DUR*FPS)
         import subprocess
         q=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i','voice.wav','-t',str(DUR),'-map','0:v','-map','1:a',
-          '-vf','scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int+lanczos,format=yuv420p','-c:v','libx264','-preset','slow','-crf','14','-tune','animation','-profile:v','high','-x264-params','aq-mode=3:deblock=-1,-1',
+          '-vf','scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int+lanczos,format=yuv420p','-c:v','libx264','-preset','slow','-crf','18','-profile:v','high','-x264-params','aq-mode=3',
           '-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv','-c:a','aac','-b:a','320k','-ar','48000','-ac','2','-movflags','+faststart',m],stdin=subprocess.PIPE)
         with Pool(4) as p:
             for b in p.imap(frame,range(N),4):q.stdin.write(b)
