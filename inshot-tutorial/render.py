@@ -1,6 +1,6 @@
 """python3 render.py [chapter numbers...]   renders those chapters (default all), then joins tutorial.mp4
    python3 render.py --check N,sec N,sec ... saves stills;  --durations prints lengths"""
-import sys,subprocess as sp,os,numpy as np
+import sys,glob,subprocess as sp,os,numpy as np
 from concurrent.futures import ProcessPoolExecutor
 from scipy.io import wavfile
 from engine import *; from engine import WORDS,ISSUES
@@ -32,7 +32,7 @@ def capcheck(ch,sc):
     return r
 def part(a):  # one slice of a chapter
     ch,i0,i1,fn=a; sc=C.ALL[ch-1][1]()
-    p=sp.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgra','-s',f'{W}x{H}','-r','30','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-threads','1','-preset','veryfast','-crf','18','-g','60','-bf','2','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',fn],stdin=sp.PIPE)
+    p=sp.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgra','-s',f'{W}x{H}','-r','30','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-threads','1','-preset','veryfast','-crf','21','-g','60','-bf','2','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',fn],stdin=sp.PIPE)
     for i in range(i0,i1): p.stdin.write(frame(ch,i,sc).tobytes())
     p.stdin.close(); assert p.wait()==0; return ch,sorted(ISSUES)
 def join(files,lst,out,wav=None):
@@ -50,9 +50,10 @@ if __name__=='__main__':
     sel=[int(x) for x in A] or list(range(1,18)); jobs=[]; J={}
     for ch in sel:
         n=sum(s.n for s in C.ALL[ch-1][1]()); k=max(1,round(n/220)); e=[n*j//k for j in range(k+1)]; J[ch]=[f'{WK}/p{ch:02d}_{j:02d}.mp4' for j in range(k)]; jobs+=[(ch,e[j],e[j+1],J[ch][j]) for j in range(k)]
+    for ch in sel: [os.remove(p) for p in glob.glob(f'{WK}/p{ch:02d}_*.mp4')]
     with ProcessPoolExecutor(4) as ex: iss=set(x for r in ex.map(part,jobs) for x in [f'ch{r[0]}: {y}' for y in r[1]])
     for ch in sel: wavfile.write(f'{WK}/a{ch:02d}.wav',SR,audio(C.ALL[ch-1][1]())); join(J[ch],f'{WK}/l{ch}.txt',f'{OUT}/ch{ch:02d}.mp4',f'{WK}/a{ch:02d}.wav')
     F=[f'{OUT}/ch{k:02d}.mp4' for k in range(1,18)]
     if all(map(os.path.exists,F)):
-        wavfile.write(WK+'/all.wav',SR,np.concatenate([wavfile.read(f'{WK}/a{k:02d}.wav')[1] for k in range(1,18)])); join(F,WK+'/all.txt',HERE+'/tutorial.mp4',WK+'/all.wav'); print('joined tutorial.mp4')
+        wavfile.write(WK+'/all.wav',SR,np.concatenate([wavfile.read(f'{WK}/a{k:02d}.wav')[1] for k in range(1,18)])); join([p for k in range(1,18) for p in sorted(glob.glob(f'{WK}/p{k:02d}_*.mp4'))],WK+'/all.txt',HERE+'/tutorial.mp4',WK+'/all.wav'); print('joined tutorial.mp4')
     print('\n'.join(sorted(iss)) or 'no text-rule issues')

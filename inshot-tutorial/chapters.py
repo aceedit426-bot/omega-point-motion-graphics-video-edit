@@ -7,7 +7,8 @@ def bar(c,y,reveal=99,bar_on=1.):  # POV banner inside the preview; y=offset, 0 
     s="POV: I'M A NEW EDITOR"[:int(reveal)]
     if bar_on>0: c.drawRect(skia.Rect.MakeXYWH(PX,PY+y,PW,96),P(0xFFEFECEC,bar_on))
     if s: text(c,s,PX+PW/2,PY+y+62,36,0xFF1D1B3A if bar_on>.5 else WHITE)
-def at(x0,y0): return lambda t,g=None:(x0,y0)
+def name(c,s,y,sz):
+    f=font(sz); c.drawString(s,540-f.measureText(s)/2,y+2,f,P(0xFF000000,.9,sz*.16,4)); text(c,s,540,y,sz)
 TX=lambda n,tools=MAIN:(toolx(n,tools),TOOLY)
 def tap(t,n,tools=MAIN): return (t,*TX(n,tools),'tap')
 def drag(t0,x0,y0,t1,x1,y1): return [(t0,x0,y0,'down'),(t1,x1,y1,'up')]
@@ -135,7 +136,7 @@ def ch7():
         if t>1.9: slider(c,ramp(t,2.5,3.9),f'{round(100*ramp(t,2.5,3.9))}%',ic='rotate')
     b=ed(5.2,'Add a swirl effect and turn it up',lambda t:swirl(tint(match(311),.7),5*ramp(t,2.5,3.9)),lambda t:tl(10.95,[O1]+([O2] if t>1.2 else [])),act=[(1.1,'effect')],fing=[tap(1.1,'effect')]+sdrag(2.5,0,3.9,1),sheet=s2)
     X=lambda t:10.3+((t*.4)%1.5)
-    d=ed(3.8,'Both peak on the drop: 11.2s',lambda t:dropfx(X(t)),lambda t:tl(X(t),[(10.5,11.7,0xFFC0202E)]))
+    d=ed(3.8,'Both peak on the drop: 11.2s',lambda t:dropfx(X(t)),lambda t:tl(X(t),[O1,O2]))
     return [clip(10.1,11.8),clip(10.7,11.6,.25),a,b,d,clip(10.1,11.8,tag='RESULT')]
 # ============ 8
 def snap(x):  # rebuilt playback of the cuts
@@ -256,12 +257,12 @@ def ch15():
     U_='stephenftbll'
     def ov(c,t):
         if t<1.2: return
-        q=ramp(t,3.4,4.4); text(c,U_[:int((t-1.2)*12)],540,lerp(PY+380,PY+600,q),lerp(66,36,q),WHITE,.95)
+        q=ramp(t,3.4,4.4); name(c,U_[:int((t-1.2)*12)],lerp(PY+380,PY+600,q),round(lerp(66,36,q)))
     w=(0,22.8); A=[(0,8.9,'intro'),(8.9,11.2,'match')]+[(a,b,s) for a,b,s in CUTS]+[(a+5.53,b+5.53,s) for a,b,s in CUTS]
     e1=lambda t:lerp(5,22.3,ramp(t,1.2,2.3))
     a=ed(5.8,[(0,'Add your username with Text'),(3.2,'Keep it small')],lambda t:still('mask'),lambda t:base(w,clips=A,music=1,play=3,over=[(0,5,0xFFB9B9C6)] if t>1 else []),act=[(1,'text')],fing=[tap(1,'text')]+drag(3.4,540,PY+380,4.4,540,PY+590),ov=ov)
     X=lambda t:11.2+(t-2.5)*2
-    b=ed(4.4,'Stretch it over the whole edit',lambda t:still('mask') if t<2.5 else still(SRC[min(8,sum(X(t)>=x for x in BEATS)-1)]),lambda t:base(w,clips=A,music=1,play=3 if t<2.5 else X(t),over=[(0,e1(t),0xFFB9B9C6)]),fing=drag(1.2,tlx(w,5),1209,2.3,tlx(w,22.3),1209),ov=lambda c,t:text(c,U_,540,PY+600,36,WHITE,.95))
+    b=ed(4.4,'Stretch it over the whole edit',lambda t:still('mask') if t<2.5 else still(SRC[min(8,sum(X(t)>=x for x in BEATS)-1)]),lambda t:base(w,clips=A,music=1,play=3 if t<2.5 else X(t),over=[(0,e1(t),0xFFB9B9C6)]),fing=drag(1.2,tlx(w,5),1209,2.3,tlx(w,22.3),1209),ov=lambda c,t:name(c,U_,PY+600,36))
     def ex(c,t):
         phone(c); q=ramp(t,1.9,4.2); img(c,still('tackle',450,600),315,500,24,a=.55+.45*q); box(c,315,500,450,600,24,0xFF4A4A55,1,4); pass
         text(c,'1080p   30 fps',540,1230,64); box(c,170,1300,740,24,12,0xFF3A3A44)
