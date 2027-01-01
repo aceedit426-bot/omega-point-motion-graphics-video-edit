@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>Masterclass edit</title>
+<style>
+@font-face{font-family:Arch;src:url(/fonts/Archivo.ttf);font-weight:100 900;font-stretch:62% 125%}
+body{margin:0;background:#111;color:#ddd;font:14px Arch,sans-serif}canvas.main{display:block;width:1920px;height:1080px}
+body.dev canvas.main{width:min(100vw,160vh);height:auto}#bar{display:none;padding:10px;gap:12px}body.dev #bar{display:flex}#bar input{flex:1}
+</style><canvas class="main" id="c" width="1920" height="1080"></canvas>
+<div id="bar"><input id="s" type="range" min="0" value="0"><span id="l"></span></div>
+<script type="module" src="main.js"></script>

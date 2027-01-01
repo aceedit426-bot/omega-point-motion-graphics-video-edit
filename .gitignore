@@ -14,3 +14,6 @@ __pycache__/
 *.wav
 web/bundle.js
 web/bg*.png
+# masterclass/ working files
+/masterclass/work/
+/masterclass/preview.mp4

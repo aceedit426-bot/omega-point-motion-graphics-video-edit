@@ -1,0 +1,12 @@
+{
+  "fps": [30000, 1001],
+  "frames": 1004,
+  "cuts": [0, 547, 626, 790, 887, 1004],
+  "dyes": [
+    { "t": 7.52,  "name": "electric cobalt", "on": "Eric Edmeads",        "shirt": "#1d4dff", "accent": "#3f6dff" },
+    { "t": 18.56, "name": "emerald teal",    "on": "it tells me that",    "shirt": "#009188", "accent": "#12b89b" },
+    { "t": 25.72, "name": "amber gold",      "on": "business",            "shirt": "#ee9412", "accent": "#f6a821" },
+    { "t": 29.84, "name": "coral crimson",   "on": "Ultimately",          "shirt": "#e5343c", "accent": "#f5544d" }
+  ],
+  "whips": [6.98, 18.46, 25.62]
+}
