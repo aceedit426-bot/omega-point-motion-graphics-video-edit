@@ -176,7 +176,7 @@ function buildTick(){[[640,'ALL AMBASSADORS  •  ',0,1],[420,'AMBASSADORS  • 
 // ---------- outro poster ----------
 function buildOutro(){const G=new THREE.Group();SF.add(G);OUT.G=G;const put=(k,m,x,y,z=0)=>{m.position.set(x-540,960-y,z);m.userData={x:x-540,y:960-y,z};G.add(m);OUT[k]=m;return m};
  const ph=(k,im,w,x,y,z,col)=>{const t=new THREE.Texture(im);t.needsUpdate=true;t.premultiplyAlpha=true;t.colorSpace=THREE.NoColorSpace;const m=new THREE.Mesh(new THREE.PlaneGeometry(w,w*im.height/im.width),pmat(t));m.userData.col=new THREE.Color(...col);put(k,m,x,y,z);m.userData.col=new THREE.Color(...col);m.renderOrder=-5};
- ph('pl',IM.pl,700,150,60,-420,[.66,.13,.12]);ph('pr',IM.pr,700,935,120,-460,[.60,.11,.10]);ph('crowd',IM.crowd,1760,540,1880,-260,[.58,.11,.10]);
+ ph('pl',IM.pl,740,150,10,-420,[.66,.13,.12]);ph('pr',IM.pr,740,935,70,-460,[.60,.11,.10]);ph('crowd',IM.crowd,1960,540,1950,-260,[.58,.11,.10]);
  put('seals',plane(330,126,(x,w,h)=>x.drawImage(SEAL,0,0,w,h),2),540,150,30);
  put('org',plane(900,160,x=>{txt(x,'THE METHODIST CHURCH GHANA',450,22,'31px MB','#fff',{ls:-.5});txt(x,'YOUTH DEVELOPMENT MINISTRY',450,58,'28px MB','#fff',{ls:-.5});txt(x,'GHANA METHODIST STUDENTS’ UNION',450,93,'28px MB','#fff',{ls:-.5});txt(x,'GHAMSU',450,134,'40px MB',gr(x,114,154,GOLD),{ls:1})}),540,300,20);
  const mo=molten(.62,-.28*600,.28*600);OUT.mo=mo;put('logo',logo3D(600,[mo,goldS()],50),345,560,60);
