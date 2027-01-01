@@ -60,7 +60,9 @@ def job(seg):
         f = cv2.GaussianBlur(im, (0, 0), .8); R, G, B = f[..., 0], f[..., 1], f[..., 2]
         mx = f.max(-1); g = cv2.GaussianBlur(im, (0, 0), 1.6)
         # absolute redness for lit skin; redness relative to brightness for skin in deep shadow (inside of the wrist)
-        skin = np.maximum(ss(.030, .125, R - B), ss(.14, .30, (g[..., 0] - g[..., 2]) / (g.max(-1) + .055)))
+        wrist = np.zeros((h, w), np.float32)
+        if wx == wx: cv2.circle(wrist, (int(wx), int(wy)), int(fw * .32), 1, -1)
+        skin = np.maximum(ss(.030, .125, R - B), ss(.14, .30, (g[..., 0] - g[..., 2]) / (g.max(-1) + .055 - .030 * wrist)))
         below = ss(fy + fh * .62, fy + fh * .74, yy)   # collar sits beside the jaw
         torso = ss(fy + fh * 1.15, fy + fh * 1.3, yy)
         soft = lambda c: cv2.GaussianBlur(cv2.dilate(c, np.ones((9, 9))), (0, 0), 3)
@@ -81,7 +83,7 @@ def job(seg):
         n, lab, st, _ = cv2.connectedComponentsWithStats(core)
         def ok(k):                                         # small pieces survive only as dark fabric away from the watch
             if st[k, 4] > 2500: return True
-            m = lab == k; return st[k, 4] > 40 and away[m].mean() > .5 and (cloth[m].mean() > .6 or np.median(mx[m]) < .09)
+            m = lab == k; return st[k, 4] > 40 and wrist[m].mean() < .4 and (cloth[m].mean() > .6 or np.median(mx[m]) < .09)
         keep = np.isin(lab, [k for k in range(1, n) if ok(k)]).astype(np.uint8)
         el = lambda d: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (d, d))
         keep = cv2.dilate(cv2.morphologyEx(keep, cv2.MORPH_OPEN, el(5)), el(7))           # no slivers along arms
