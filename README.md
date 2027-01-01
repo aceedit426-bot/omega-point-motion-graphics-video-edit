@@ -15,6 +15,8 @@
 | `shots.py` | Finds the cuts in the source clip |
 | `build.sh` | Runs the full pipeline |
 
+See `cpc27/` for the CPC '27 vertical promo.
+
 ## Rebuild
 
 Needs ffmpeg, Node with Playwright and Chromium, and Python with `numpy scipy opencv-python-headless onnxruntime`.
