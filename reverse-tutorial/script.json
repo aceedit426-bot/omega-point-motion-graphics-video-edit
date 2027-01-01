@@ -1,0 +1,56 @@
+[
+ {"id":"intro","pre":1.3,"lines":[
+  "This is a reverse edit. The clip ^a1:rushes in, slows right down, then ^a2:snaps back in reverse.",
+  "Here's exactly how to make it, in InShot|in-shot."]},
+ {"id":"idea","pre":1.2,"lines":[
+  "The whole trick is ^b1:two copies of one clip.",
+  "The ^b2:main clip plays forwards, and goes from fast to slow.",
+  "The ^b3:reversed clip plays backwards, and goes from slow to fast.",
+  "^b4:Join them together, and you get that smooth, bouncing motion."]},
+ {"id":"prep","pre":1.7,"lines":[
+  "First, line your clips up with the music.",
+  "See these small ^c1:dots, on the purple music line? Every cut should land on a dot.",
+  "If a clip runs past, ^c2:drag its edge back until it meets the dot.",
+  "Here, each clip is about ^c3:0.7|zero-point-seven seconds long."]},
+ {"id":"curve","pre":1.7,"lines":[
+  "Now select your first clip, and tap ^d1:Speed. Then switch to ^d2:Curve.",
+  "Open ^d3:Preset, and choose the ^d4:last one in the list. It starts fast, and ends slow.",
+  "Pull the ^d5:last point all the way down, to 0.2|zero-point-two times.",
+  "Then drag the ^d6:middle point to the right, and keep it between four and five times speed."]},
+ {"id":"dur","pre":1.7,"lines":[
+  "Now look closely at the ^e1:bottom right corner. This tiny number matters a lot.",
+  "On the left is the clip's ^e2:original length. On the right is its ^e3:new length, after the curve.",
+  "When you ^e4:move the middle point, that new length changes.",
+  "So nudge it, until the main clip reads about ^e5:0.5|zero-point-five seconds.",
+  "Why? Because the ^e6:reversed clip still has to fit, before the next dot."]},
+ {"id":"dup","pre":1.7,"lines":[
+  "Happy with the length? Turn on ^f1:Smooth, and tap the ^f2:check mark. InShot|in-shot takes a moment to process it.",
+  "Next, scroll along the toolbar, and tap ^f3:Duplicate. The copy lands ^f4:right after the original.",
+  "With that copy selected, tap ^f5:Reverse. Now it plays backwards."]},
+ {"id":"flip","pre":1.7,"lines":[
+  "The reversed clip needs the ^g1:opposite curve.",
+  "Go back to Speed, open ^g2:Preset, and pick the ^g3:fifth one. It starts slow, and ends fast.",
+  "Drag the ^g4:first point down to 0.2|zero-point-two times. Then slide the ^g5:middle point to the left, at about five times speed.",
+  "Check the ^g6:duration again. This time, it should read about ^g7:0.3|zero-point-three seconds."]},
+ {"id":"len","pre":1.7,"lines":[
+  "And this is the part most people miss.",
+  "Your ^h1:main clip should be ^h2:slightly longer than your ^h3:reversed clip.",
+  "The main clip needs time to ^h4:slow down. The reversed clip just ^h5:snaps back.",
+  "So ^h6:don't make them the same length.",
+  "You can see it here, on the real timeline. ^h7:Main clip, 0.4.|zero-point-four. ^h8:Reversed clip, 0.3.|zero-point-three.",
+  "Then ^h9:trim the end of the reversed clip, so it stops exactly on the dot."]},
+ {"id":"rep","pre":1.7,"lines":[
+  "Reversing switches Smooth off, so turn it ^j1:back on, and tap the check mark.",
+  "Press ^j2:play, to check the movement.",
+  "Then ^j3:repeat the same steps for every clip in your edit."]},
+ {"id":"exp","pre":1.7,"lines":[
+  "To finish, ^k1:delete any clips you don't need at the end.",
+  "Tap ^k2:Export, and choose ^k3:1080p|ten-eighty-pea, at ^k4:30|thirty frames per second."]},
+ {"id":"result","pre":1.5,"lines":[
+  "And here's the finished edit."]},
+ {"id":"recap","pre":13.3,"lines":[
+  "Let's recap. Main clip, ^l1:fast to slow. Reversed clip, ^l2:slow to fast.",
+  "Keep the main clip ^l3:slightly longer, and ^l4:land every cut on a dot."]},
+ {"id":"outro","pre":1.2,"lines":[
+  "Now go and try it on your next edit. This has been ^m1:Coby's ^m2:Tutorials."]}
+]
